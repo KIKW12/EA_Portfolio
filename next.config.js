@@ -5,9 +5,6 @@ const nextConfig = {
     EMAIL_USER: process.env.EMAIL_USER,
     EMAIL_APP_PASSWORD: process.env.EMAIL_APP_PASSWORD,
   },
-  images: {
-    domains: ['raw.githubusercontent.com'],
-  },
 }
 
 module.exports = nextConfig

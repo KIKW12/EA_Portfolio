@@ -1,119 +1,71 @@
 // components/sections/Experience.tsx
-import { Calendar, MapPin } from 'lucide-react';
 import { ExperienceType } from '../../types';
+import { Section } from './Section';
 
 const experienceData: ExperienceType[] = [
   {
-    title: "CTO & Co-founder",
-    company: "Neural Harvest",
-    location: "Querétaro, MX",
-    date: "February 2025 - Present",
-    website: "https://www.neuralharvest.com",
+    title: 'Data Scientist / Engineer',
+    company: 'Satellites on Fire',
+    kind: 'Climate tech',
+    location: 'Remote',
+    date: 'May 2026 — Now',
+    website: 'https://www.satellitesonfire.com',
     description: [
-      "Leading technical strategy and development of AI-powered agricultural solutions",
-      "Managing a team of developers and data scientists",
-      "Architecting scalable machine learning infrastructure",
-    ]
+      'Led the design of a serverless AWS pipeline (Lambda, Aurora/PostGIS, SAM) that quantifies wildfire CO₂ emissions across 22,000+ detected fire clusters, using the Seiler–Crutzen combustion model with GFED5 biome data',
+      'Corrected a 1.7–2.7× burned-area overestimate by replacing convex hulls with concave hulls (α = 0.1), tightening cluster polygons to true hotspot footprints',
+      'Eliminated fire radiative power double-counting by sourcing only polar-orbiting instruments (MODIS, VIIRS via NASA FIRMS) instead of overlapping geostationary data (GOES, Meteosat)',
+      'Built hotspot ingestion from GOES and NASA FIRMS into a spatiotemporal clustering engine, served through FastAPI and AppSync GraphQL APIs with Cognito auth and SNS alerts',
+    ],
   },
   {
-    title: "Back-End Developer",
-    company: "CEAMS - Digital Solutions",
-    location: "Querétaro, MX",
-    date: "March 2024 - May 2025",
-    website: "https://ceams.co",
+    title: 'CTO & Co-founder',
+    company: 'Neural Harvest',
+    kind: 'AgTech',
+    location: 'Querétaro, MX',
+    date: 'Feb 2025 — Dec 2026',
+    website: 'https://www.neuralharvest.com',
     description: [
-      "Developed and maintained back-end infrastructure using Node.js and MySQL",
-      "Improved website loading times by optimizing server-side operations",
-      "Contributed to SEO optimization and traffic improvement",
-      "Collaborated with front-end developers for seamless integration"
-    ]
+      'Selected for the Dedalus Break In residency in San Francisco: 1 of 20 founders chosen from 1,000+ applicants across 13 countries',
+      'Led a precision-agriculture platform combining satellite imagery with ML crop simulation, monitoring ~1,000 hectares across 20 pilot fields',
+      'Architected 25 microservices processing ~100 GB of multispectral satellite data daily; containerized deployment cut infrastructure cost by ~32%',
+      'Managed a team of 10 engineers and shipped RBAC, real-time IoT field-sensor monitoring and automated communication with pilot farmers',
+    ],
   },
-  {
-    title: "2nd Place - NASA Space Apps Challenge",
-    company: "UNAQ Querétaro-NASA",
-    location: "Querétaro, MX",
-    date: "October 2024",
-    description: [
-      "Developed an unsupervised machine learning model for Marsquakes identification",
-      "Created mathematical approach for energy optimization"
-    ]
-  }
 ];
 
-export const Experience = () => {
-  return (
-    <section id="experience" className="py-24 md:py-32 bg-surface">
-      <div className="max-w-7xl mx-auto px-6">
-        {/* Section Label */}
-        <p className="font-mono text-xs tracking-[0.3em] text-dim uppercase mb-4 reveal-up">
-          02 — Experience
-        </p>
-        <h2 className="text-3xl md:text-5xl font-display font-bold text-white mb-16 reveal-up">
-          Experience
-        </h2>
-
-        {/* Timeline */}
-        <div className="relative pl-12 md:pl-16">
-          {/* Vertical line */}
-          <div className="timeline-line" />
-
-          <div className="space-y-12">
-            {experienceData.map((exp, index) => (
-              <div key={index} className="relative reveal-up">
-                {/* Timeline dot */}
-                <div className="timeline-dot" style={{ top: '8px' }} />
-
-                {/* Card */}
-                <div className="glass rounded-xl p-6 md:p-8 hover:border-accent/10 transition-all duration-500 group">
-                  <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-3">
-                    <h3 className="text-lg md:text-xl font-display font-semibold text-white">
-                      {exp.title}
-                    </h3>
-                    {exp.website ? (
-                      <a
-                        href={exp.website}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="font-mono text-sm text-accent hover:underline cursor-pointer"
-                        onClick={(e) => {
-                          e.preventDefault();
-                          window.open(exp.website, '_blank', 'noopener,noreferrer');
-                        }}
-                      >
-                        @{exp.company}
-                      </a>
-                    ) : (
-                      <span className="font-mono text-sm text-accent">
-                        @{exp.company}
-                      </span>
-                    )}
-                  </div>
-
-                  <div className="flex flex-wrap gap-4 text-dim font-mono text-xs mb-4">
-                    <div className="flex items-center gap-1.5">
-                      <Calendar className="w-3 h-3" />
-                      <span>{exp.date}</span>
-                    </div>
-                    <div className="flex items-center gap-1.5">
-                      <MapPin className="w-3 h-3" />
-                      <span>{exp.location}</span>
-                    </div>
-                  </div>
-
-                  <ul className="space-y-2">
-                    {exp.description.map((desc, i) => (
-                      <li key={i} className="flex items-start gap-3 text-muted text-sm leading-relaxed">
-                        <span className="w-1 h-1 rounded-full bg-accent mt-2 flex-shrink-0" />
-                        {desc}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            ))}
+export const Experience = () => (
+  <Section id="experience" number="02" title="Experience">
+    <ol className="space-y-9">
+      {experienceData.map((exp) => (
+        <li key={exp.title} className="grid gap-1 sm:grid-cols-[9.5rem_1fr] sm:gap-6">
+          <p className="whitespace-nowrap text-sm tabular-nums text-secondary sm:pt-0.5">{exp.date}</p>
+          <div>
+            <h3 className="font-medium">
+              {exp.title}
+              <span className="font-normal text-secondary">
+                {' · '}
+                {exp.website ? (
+                  <a href={exp.website} target="_blank" rel="noopener noreferrer" className="link">
+                    {exp.company}
+                  </a>
+                ) : (
+                  exp.company
+                )}
+              </span>
+            </h3>
+            <p className="text-sm text-secondary">
+              {[exp.kind, exp.location].filter(Boolean).join(' · ')}
+            </p>
+            <ul className="mt-2 space-y-1 text-secondary">
+              {exp.description.map((d) => (
+                <li key={d} className="relative pl-4 before:absolute before:left-0 before:text-accent before:content-['–']">
+                  {d}
+                </li>
+              ))}
+            </ul>
           </div>
-        </div>
-      </div>
-    </section>
-  );
-};
+        </li>
+      ))}
+    </ol>
+  </Section>
+);
